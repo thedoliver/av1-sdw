@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Apresentação Pessoal — Denis Machado</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#7dd3fc; --muted:#94a3b8; --glass: rgba(255,255,255,0.03);
+      --radius:14px; --pad:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background: linear-gradient(180deg,#071029 0%, #071627 60%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:30px;
+      line-height:1.45;
+    }
+    .container{max-width:980px;margin:0 auto;}
+    header{display:flex;gap:20px;align-items:center;margin-bottom:20px;}
+    .avatar{
+      width:140px;height:140px;border-radius:12px;
+      background:linear-gradient(135deg, rgba(125,211,252,0.06), rgba(99,102,241,0.04));
+      box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+      display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(255,255,255,0.03);
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    h1{font-size:1.6rem;margin:0}
+    p.lead{color:var(--muted);margin:6px 0 0}
+
+    .card{background:var(--card);border-radius:var(--radius);padding:var(--pad);margin-top:18px;border:1px solid rgba(255,255,255,0.03)}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .links a{display:block;padding:10px;border-radius:10px;background:var(--glass);text-decoration:none;color:inherit;margin-bottom:10px;border:1px solid rgba(255,255,255,0.02)}
+    .links a .meta{display:block;font-size:0.85rem;color:var(--muted)}
+    .small{font-size:0.9rem;color:var(--muted)}
+    .output{background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;color:var(--muted);font-family:monospace;white-space:pre-wrap}
+    footer{margin-top:22px;color:var(--muted);font-size:0.85rem;text-align:center}
+    @media (max-width:900px){ .grid{grid-template-columns:1fr; } .avatar{width:110px;height:110px} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="avatar">
+        
+        <img src="files/eu-steg.bmp" alt="Minha imagem (contém frase encriptada via steg)" />
+      </div>
+      <div>
+        <h1>Denis Machado — Apresentação</h1>
+        <p class="lead">Avaliação 1 </p>        
+      </div>
+    </header>
+
+    <section class="card grid" aria-labelledby="linksTitle">
+      <div>
+        <h2 id="linksTitle">Arquivos e informações exigidos</h2>
+
+        <div class="links" style="margin-top:10px;">
+          <!-- 1) Imagem representativa (com a frase encriptada) -->
+          <a href="files/eu-steg.bmp" download="profile-steg.png">
+            <strong>Imagem (com frase esteganografada)</strong>
+            <span class="meta">Baixar a imagem utilizada na apresentação.</span>
+          </a>
+
+          <!-- 2) Link para download da chave assimétrica (pública) -->
+          <a href="files/DENIS_DE_OLIVEIRA_MACHADO_0xF8E9EFA4_public.asc" download="DENIS_DE_OLIVEIRA_MACHADO_public.asc">
+            <strong>Chave pública (OpenPGP, .asc)</strong>
+            <span class="meta">Clique para baixar a minha chave pública. (A chave privada não é publicada.)</span>
+          </a>
+
+          <!-- 3) Link para download do currículo em PDF -->
+          <a href="files/Denis-Resume.pdf" download="Denis-Resume.pdf">
+            <strong>Currículo (PDF)</strong>
+            <span class="meta">Clique para baixar o currículo utilizado nesta prova.</span>
+          </a>
+
+          <!-- 4) Hash SHA-256 do currículo (valor fixo) -->
+          <div class="card" style="margin-top:10px">
+            <strong>SHA-256 do currículo</strong>
+            <div class="output">F6262A6ED02F6A4A7527E34BA23847CD0BEBE960B652C401C567BFCBCEBB8236</div>
+            <p class="small">Gerado via PowerShell (<code>Get-FileHash -Algorithm SHA256</code>) sobre <code>Denis-Resume.pdf</code>.</p>
+          </div>
+
+          <!-- 5) Assinatura digital do currículo -->
+          <a href="files/Denis-Resume.pdf.gpg" download="Denis-Resume.pdf.sig" style="margin-top:10px;">
+            <strong>Assinatura digital do currículo</strong>
+            <span class="meta">Arquivo de assinatura destacada (ex.: .sig ou .asc) gerado com minha chave privada.</span>
+          </a>
+        </div>
+      </div>
+
+      <aside>
+        <h3>Observações</h3>
+        <ul class="small">
+          <li>Imagem contém um TXT encriptado (visível apenas a quem possui a senha <code>senactsi</code>).</li>
+          <li>Disponibilizo apenas a <strong>chave pública</strong> para verificação.</li>
+          <li>Hash SHA-256 publicado para conferência de integridade do PDF.</li>
+          <li>A assinatura digital permite verificar a autoria do documento usando minha chave pública.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <footer>
+      © 2025 — Página de apresentação para avaliação acadêmica.
+    </footer>
+  </div>
+</body>
+</html>
